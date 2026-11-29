@@ -10,7 +10,7 @@ import { superLogin } from './api/super-login.ts'
 const session = await superLogin(
   '01M8MJHSJBNYCZN5PJ0A3SD38W',
   'bot+backup-users@example.com',
-  true
+  true,
 )
 
 console.log('Collecting users…')

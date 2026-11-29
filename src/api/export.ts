@@ -2,7 +2,11 @@ import { Hono } from 'hono'
 import { adminToken, type SessionVariables } from './session-token.ts'
 import { User } from './models/user.ts'
 import { getUserBallot } from './models/ballot.ts'
-import { getPasskeysForUser, type PasskeyExport, toPasskeyExport } from './models/passkey.ts'
+import {
+  getPasskeysForUser,
+  type PasskeyExport,
+  toPasskeyExport,
+} from './models/passkey.ts'
 
 const app = new Hono<{ Variables: SessionVariables }>()
   .use('/*', adminToken)
