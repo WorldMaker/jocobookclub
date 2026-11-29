@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import adminApp from './admin.ts'
+import exportApp from './export.ts'
 import inviteApp from './invite.ts'
 import type { KvProvidedVariables } from './kv.ts'
 import loginApp from './login.ts'
@@ -25,6 +26,7 @@ const app = new Hono<{ Variables: KvProvidedVariables }>()
   .route('/login', loginApp)
   .route('/suggestion', suggestionApp)
   .route('/user', userApp)
+  .route('/export', exportApp)
 
 Deno.serve(app.fetch)
 

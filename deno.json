@@ -16,6 +16,10 @@
     "jsxFragmentFactory": "Fragment"
   },
   "tasks": {
+    "backup-users": {
+      "description": "Backup all users to disk",
+      "command": "deno run -A --env-file ./scripts/backup-users.ts"
+    },
     "create-session": {
       "description": "Create a session and print it to the console",
       "command": "deno run -A --env-file ./scripts/create-session.ts"
