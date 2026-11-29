@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { adminToken, type SessionVariables } from './session-token.ts'
 import { User } from './models/user.ts'
 import { getUserBallot } from './models/ballot.ts'
-import { getPasskeysForUser, type Passkey } from './models/passkey.ts'
+import { getPasskeysForUser, type PasskeyExport, toPasskeyExport } from './models/passkey.ts'
 
 const app = new Hono<{ Variables: SessionVariables }>()
   .use('/*', adminToken)
@@ -67,9 +67,9 @@ const app = new Hono<{ Variables: SessionVariables }>()
     if (!userId) {
       return c.json({ error: 'Missing userId' }, 400)
     }
-    const passkeys: Passkey[] = []
+    const passkeys: PasskeyExport[] = []
     for await (const passkey of getPasskeysForUser(kv, userId)) {
-      passkeys.push(passkey.value)
+      passkeys.push(toPasskeyExport(passkey.value))
     }
     return c.json({ passkeys }, 200)
   })

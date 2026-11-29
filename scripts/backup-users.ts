@@ -10,6 +10,7 @@ import { superLogin } from './api/super-login.ts'
 const session = await superLogin(
   '01M8MJHSJBNYCZN5PJ0A3SD38W',
   'bot+backup-users@example.com',
+  true
 )
 
 console.log('Collecting users…')
@@ -21,17 +22,18 @@ const result = await apiClient.export.user.$get({}, {
 })
 
 if (!result.ok) {
+  console.error(result.status, await result.text())
   console.error('Failed to collect users.')
   Deno.exit(1)
 }
 
-const users = await result.json()
+const { users } = await result.json()
 const count = Object.keys(users).length
 
 console.log(`Backing up ${count} users…`)
 
 const progress = new ProgressBar({
-  total: count * 2,
+  max: count * 2,
 })
 
 for (const [id, user] of Object.entries(users)) {
