@@ -36,23 +36,36 @@ const progress = new ProgressBar({
 
 for (const [id, user] of Object.entries(users)) {
   await Deno.mkdir(`dist/backup/${id}`, { recursive: true })
-  await Deno.writeTextFile(`dist/backup/${id}/user.json`, JSON.stringify(user, null, 2))
-  const passkeyResult = await apiClient.export.user[':userId'].passkeys.$get({ param: { userId: id } }, {
+  await Deno.writeTextFile(
+    `dist/backup/${id}/user.json`,
+    JSON.stringify(user, null, 2),
+  )
+  const passkeyResult = await apiClient.export.user[':userId'].passkeys.$get({
+    param: { userId: id },
+  }, {
     headers: {
       Authorization: `Bearer ${session.token}`,
     },
   })
   const passkeys = passkeyResult.ok ? (await passkeyResult.json()).passkeys : []
-  await Deno.writeTextFile(`dist/backup/${id}/passkeys.json`, JSON.stringify(passkeys, null, 2))
+  await Deno.writeTextFile(
+    `dist/backup/${id}/passkeys.json`,
+    JSON.stringify(passkeys, null, 2),
+  )
   progress.value += 1
 
-  const ballotResult = await apiClient.export.user[':userId'].ballot.$get({ param: { userId: id } }, {
+  const ballotResult = await apiClient.export.user[':userId'].ballot.$get({
+    param: { userId: id },
+  }, {
     headers: {
       Authorization: `Bearer ${session.token}`,
     },
   })
   const ballot = ballotResult.ok ? await ballotResult.json() : {}
-  await Deno.writeTextFile(`dist/backup/${id}/ballot.json`, JSON.stringify(ballot, null, 2))
+  await Deno.writeTextFile(
+    `dist/backup/${id}/ballot.json`,
+    JSON.stringify(ballot, null, 2),
+  )
   progress.value += 1
 }
 

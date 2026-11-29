@@ -4,7 +4,6 @@ import { User } from './models/user.ts'
 import { getUserBallot } from './models/ballot.ts'
 import { getPasskeysForUser, type Passkey } from './models/passkey.ts'
 
-
 const app = new Hono<{ Variables: SessionVariables }>()
   .use('/*', adminToken)
   .get('/user', async (c) => {
@@ -22,7 +21,7 @@ const app = new Hono<{ Variables: SessionVariables }>()
       const userId = entry.key.at(-1) as string
       if (userId !== maybeUser.data.id) {
         console.warn(
-          `User ID mismatch for ${entry.key}: expected ${userId}, got ${maybeUser.data.id}`
+          `User ID mismatch for ${entry.key}: expected ${userId}, got ${maybeUser.data.id}`,
         )
         continue
       }
