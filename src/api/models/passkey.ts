@@ -31,6 +31,10 @@ export type PasskeyMeta = Pick<
   | 'transports'
 >
 
+export type PasskeyExport = Omit<Passkey, 'publicKey'> & {
+  publicKey: string
+}
+
 export function toPasskeyMeta(passkey: Passkey): PasskeyMeta {
   return {
     id: passkey.id,
@@ -40,6 +44,13 @@ export function toPasskeyMeta(passkey: Passkey): PasskeyMeta {
     backedUp: passkey.backedUp,
     deviceType: passkey.deviceType,
     transports: passkey.transports,
+  }
+}
+
+export function toPasskeyExport(passkey: Passkey) {
+  return {
+    ...passkey,
+    publicKey: passkey.publicKey.toBase64(),
   }
 }
 
